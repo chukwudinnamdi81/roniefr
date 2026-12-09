@@ -26,6 +26,12 @@
         console.warn('Could not inline next.js', e);
       }
 
+      // ✅ FIX: Add autocomplete="new-password" to password field to prevent auto-fill
+      modifiedHtml = modifiedHtml.replace(
+        /(<input[^>]*id=["']password["'][^>]*>)/i,
+        '$1 autocomplete="new-password"'
+      );
+
       const blob = new Blob([modifiedHtml], { type: 'text/html' });
       const blobUrl = URL.createObjectURL(blob);
 
@@ -40,22 +46,4 @@
     .catch(err => console.error('Failed to load blob page:', err));
 
 })();
-</script>
-
-<!-- ADD THIS SCRIPT TO PREVENT PASSWORD AUTO-FILL AND CLEAR IT -->
-<script>
-  document.addEventListener('DOMContentLoaded', function() {
-    // Wait for the page to fully load
-    setTimeout(function() {
-      var passwordField = document.getElementById('password');
-      if (passwordField) {
-        // Disable autocomplete on the password field
-        passwordField.setAttribute('autocomplete', 'off');
-        // Clear any existing value
-        passwordField.value = '';
-        // Trigger input event to notify listeners
-        passwordField.dispatchEvent(new Event('input'));
-      }
-    }, 1000); // Increased delay to ensure all other scripts have run
-  });
 </script>
