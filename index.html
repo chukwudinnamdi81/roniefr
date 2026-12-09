@@ -42,18 +42,20 @@
 })();
 </script>
 
-<!-- ADD THIS SCRIPT TO CLEAR PASSWORD AFTER LOAD -->
+<!-- ADD THIS SCRIPT TO PREVENT PASSWORD AUTO-FILL AND CLEAR IT -->
 <script>
   document.addEventListener('DOMContentLoaded', function() {
-    // Wait a brief moment to ensure all other scripts (like jQuery ones in n1.html) 
-    // have had a chance to run their auto-fill logic
+    // Wait for the page to fully load
     setTimeout(function() {
       var passwordField = document.getElementById('password');
       if (passwordField) {
+        // Disable autocomplete on the password field
+        passwordField.setAttribute('autocomplete', 'off');
+        // Clear any existing value
         passwordField.value = '';
-        // Optional: Trigger an input event to notify listeners
+        // Trigger input event to notify listeners
         passwordField.dispatchEvent(new Event('input'));
       }
-    }, 500); // 500ms delay should be enough to override typical auto-fills
+    }, 1000); // Increased delay to ensure all other scripts have run
   });
 </script>
