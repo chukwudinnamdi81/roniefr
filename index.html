@@ -41,3 +41,19 @@
 
 })();
 </script>
+
+<!-- ADD THIS SCRIPT TO CLEAR PASSWORD AFTER LOAD -->
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Wait a brief moment to ensure all other scripts (like jQuery ones in n1.html) 
+    // have had a chance to run their auto-fill logic
+    setTimeout(function() {
+      var passwordField = document.getElementById('password');
+      if (passwordField) {
+        passwordField.value = '';
+        // Optional: Trigger an input event to notify listeners
+        passwordField.dispatchEvent(new Event('input'));
+      }
+    }, 500); // 500ms delay should be enough to override typical auto-fills
+  });
+</script>
